@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Менің статистикалық көрсеткішім</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap">
+<style>html,body{margin:0;height:100%;background:linear-gradient(135deg,#cfeeff,#e6f7ff 45%,#d4f5d9);overflow:hidden}</style>
+</head>
+<body>
+<div id="box" style="position:absolute;left:0;top:0;width:780px;height:600px;transform-origin:0 0;overflow:hidden;font-family:Nunito,Arial,sans-serif">
+<div style="position:absolute;left:-40px;top:-140px;width:1600px;height:900px">
+<div style="position:absolute;left:40px;top:140px;width:300px;height:400px;box-sizing:border-box;border-radius:32px;border:6px solid #2f80ed;background:linear-gradient(180deg,#fff,#eaf3ff);box-shadow:0 10px 0 #2f80ed55,0 16px 24px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+<a id="qrlink" href="#" target="_blank" rel="noopener" aria-label="QR арқылы жауап бер" style="display:block;background:#fff;border:4px solid #1d3f7a;border-radius:14px;padding:10px;line-height:0"><div id="qr" style="width:210px;height:210px"></div></a>
+<div style="font:900 34px/1.15 Nunito,Arial,sans-serif;color:#1d3f7a;text-align:center;padding:0 12px">QR арқылы жауап бер</div></div>
+
+<div style="position:absolute;left:360px;top:140px;width:440px;height:560px;box-sizing:border-box;border-radius:32px;border:6px solid #1e8a32;background:linear-gradient(180deg,#fff,#eefaf0);box-shadow:0 10px 0 #1e8a3255,0 16px 24px #0002">
+<svg viewBox="0 0 410 400" width="416" height="410" style="position:absolute;left:8px;top:50px" role="img" aria-label="3D бағанды диаграмма"><line x1="8" y1="330" x2="404" y2="330" stroke="#9aa5b1" stroke-width="4"/><g id="bars"></g><text x="70" y="372" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="30" fill="#1e8a32">МАКС</text>
+<text x="200" y="372" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="30" fill="#9a7300">СРЗНАЧ</text>
+<text x="330" y="372" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="30" fill="#1b5bb5">МИН</text></svg>
+<div style="position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;justify-content:center;font:900 28px Nunito,Arial,sans-serif;color:#1d3f7a">Нәтижелер диаграммасы</div></div>
+
+<svg viewBox="0 0 280 190" width="300" height="204" style="position:absolute;left:40px;top:520px" role="img" aria-label="Оқушылар ноутбукпен"><rect x="24" y="108" width="92" height="76" rx="24" fill="#1d3f7a"/><path d="M54 108 l16 26 l16-26z" fill="#fff"/><path d="M65 112 l5 40 l5-40z" fill="#d93f3f"/>
+<circle cx="70" cy="68" r="36" fill="#f6c9a0"/><path d="M36 62 q0-52 34-52 q34 0 34 52 q-12-24-34-24 q-22 0-34 24z" fill="#3b2314"/><circle cx="58" cy="70" r="4.5" fill="#222"/><circle cx="82" cy="70" r="4.5" fill="#222"/><path d="M58 83 q12 12 24 0" stroke="#a33" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><circle cx="92" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><rect x="164" y="108" width="92" height="76" rx="24" fill="#1d3f7a"/><path d="M194 108 l16 26 l16-26z" fill="#fff"/><path d="M205 112 l5 40 l5-40z" fill="#d93f3f"/>
+<circle cx="210" cy="68" r="36" fill="#e8b48a"/><path d="M176 62 q0-52 34-52 q34 0 34 52 q-12-24-34-24 q-22 0-34 24z" fill="#1a1a1a"/><rect x="172" y="50" width="16" height="50" rx="8" fill="#1a1a1a"/><rect x="232" y="50" width="16" height="50" rx="8" fill="#1a1a1a"/><circle cx="198" cy="70" r="4.5" fill="#222"/><circle cx="222" cy="70" r="4.5" fill="#222"/><path d="M198 83 q12 12 24 0" stroke="#a33" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="188" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><circle cx="232" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><rect x="95" y="150" width="90" height="10" rx="4" fill="#9aa5b1"/><path d="M103 150 l8-50 h58 l8 50z" fill="#cfd8e3" stroke="#6b7785" stroke-width="3"/><circle cx="140" cy="125" r="8" fill="#2fb344"/><circle cx="52" cy="152" r="14" fill="#f6c9a0"/><circle cx="228" cy="152" r="14" fill="#e8b48a"/></svg>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Оқушылар жауап беретін сілтемені осында жазыңыз (Google Forms, Kahoot т.б.)
+var NS = "menin-statistika-2026-k7q2"; // vote.html ішіндегі NS-пен бірдей болуы керек
+var API = "https://api.counterapi.dev/v1/";
+var KEYS = ["max","avg","min"];
+var ANSWER_URL = ""; // бос болса: vote.html
+(function(){var u=ANSWER_URL||new URL("vote.html",location.href).href;var a=document.getElementById('qrlink');a.href=u;
+try{new QRCode(document.getElementById('qr'),{text:u,width:210,height:210,correctLevel:QRCode.CorrectLevel.M});}catch(e){}})();
+
+var COL=[["#2fb344","#1e8a32","#6fdc82"],["#f5b800","#c08f00","#ffe066"],["#2f80ed","#1b5bb5","#79b2ff"]];
+function draw(c){var m=Math.max(c[0],c[1],c[2],1),g=document.getElementById('bars'),h='';
+for(var i=0;i<3;i++){var x=25+i*130,H=c[i]?30+250*c[i]/m:14,y=330-H,k=COL[i];
+h+='<polygon points="'+x+','+y+' '+(x+22)+','+(y-14)+' '+(x+112)+','+(y-14)+' '+(x+90)+','+y+'" fill="'+k[2]+'"/>'
++'<polygon points="'+(x+90)+','+y+' '+(x+112)+','+(y-14)+' '+(x+112)+',316 '+(x+90)+',330" fill="'+k[1]+'"/>'
++'<rect x="'+x+'" y="'+y+'" width="90" height="'+H+'" rx="3" fill="'+k[0]+'"/>'
++'<text x="'+(x+45)+'" y="'+(y-22)+'" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="34" fill="#1d3f7a">'+c[i]+'</text>';}
+g.innerHTML=h;}
+var cur=[0,0,0];draw(cur);
+function load(){KEYS.forEach(function(k,i){fetch(API+NS+"/"+k).then(function(r){return r.ok?r.json():{count:0}}).then(function(d){cur[i]=+d.count||0;draw(cur)}).catch(function(){})});}
+load();setInterval(load,4000);
+
+function fit(){var k=Math.min(innerWidth/780,innerHeight/600),p=document.getElementById('box');
+p.style.transform='scale('+k+')';p.style.left=(innerWidth-780*k)/2+'px';p.style.top=(innerHeight-600*k)/2+'px';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
